@@ -18,17 +18,17 @@ export function LanguageProvider({ children }) {
     }
   }, []);
 
-  // تحديث اتجاه الصفحة + الـ lang attribute + الحفظ في localStorage كل ما اللغة تتغير
+  // تحديث اتجاه الصفحة + الـ lang attribute كل ما اللغة تتغير
   // العربي بس هو اللي RTL، الإنجليزي والبرتغالي LTR
   useEffect(() => {
     document.documentElement.lang = language;
     document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
-    window.localStorage.setItem("talunex-lang", language);
   }, [language]);
 
   const setLanguage = (lang) => {
     if (SUPPORTED_LANGUAGES.includes(lang)) {
       setLanguageState(lang);
+      window.localStorage.setItem("talunex-lang", lang);
     }
   };
 

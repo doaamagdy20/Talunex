@@ -67,8 +67,26 @@ const Footer = () => {
             <h4 className="text-white font-semibold mb-5">{t.footer.contactHeading}</h4>
 
             <ul className="space-y-3 text-slate-400">
-              <li>contact@talunex.com</li>
-              <li>+20 100 000 0000</li>
+              <li>
+                <a href="mailto:talunex.co@gmail.com" className="hover:text-[#D4AF37] transition">
+                  talunex.co@gmail.com
+                </a>
+              </li>
+              <li>
+                <a href="mailto:talunex2026@gmail.com" className="hover:text-[#D4AF37] transition">
+                  talunex2026@gmail.com
+                </a>
+              </li>
+              <li>
+                <a href="tel:+359895667660" dir="ltr" className="inline-block hover:text-[#D4AF37] transition">
+                  +359 89 566 7660
+                </a>
+              </li>
+              <li>
+                <a href="tel:+359895667662" dir="ltr" className="inline-block hover:text-[#D4AF37] transition">
+                  +359 89 566 7662
+                </a>
+              </li>
               <li>{t.footer.country}</li>
             </ul>
           </div>

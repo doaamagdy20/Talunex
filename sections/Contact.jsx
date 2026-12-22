@@ -34,10 +34,18 @@ const Contact = () => {
                   >
                     {icons[i]}
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <p className="font-semibold text-white mb-1">{item.label}</p>
                     {item.lines.map((line) => (
-                      <p key={line} className="text-blue-200 text-sm">{line}</p>
+                      <p key={line} className="text-blue-200 text-sm break-words">
+                        {line.includes("@") ? (
+                          <a href={`mailto:${line}`} className="hover:text-gold">{line}</a>
+                        ) : line.startsWith("+") ? (
+                          <a href={`tel:${line.replace(/\s/g, "")}`} dir="ltr" className="inline-block hover:text-gold">{line}</a>
+                        ) : (
+                          line
+                        )}
+                      </p>
                     ))}
                   </div>
                 </div>
